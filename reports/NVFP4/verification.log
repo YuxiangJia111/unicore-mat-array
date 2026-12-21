@@ -1,0 +1,132 @@
+COMMAND xvhdl /home/jiayx/unicore-author-gemm/unified/profiles/NVFP4/rtl/FPMult_FP32.vhdl /home/jiayx/unicore-author-gemm/unified/profiles/NVFP4/rtl/FPAdd_FP32.vhdl /home/jiayx/unicore-author-gemm/unified/profiles/NVFP4/rtl/InputIEEE_FP32.vhdl /home/jiayx/unicore-author-gemm/unified/profiles/NVFP4/rtl/OutputIEEE_FP32.vhdl /home/jiayx/unicore-author-gemm/unified/profiles/NVFP4/rtl/FPMult_BF16Scale.vhdl /home/jiayx/unicore-author-gemm/unified/profiles/NVFP4/rtl/InputIEEE_BF16_to_FP32.vhdl
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/jiayx/unicore-author-gemm/unified/profiles/NVFP4/rtl/FPMult_FP32.vhdl" into library work
+INFO: [VRFC 10-3107] analyzing entity 'IntAdder_42_f400_uid15'
+INFO: [VRFC 10-3107] analyzing entity 'IntMultiplier_UsingDSP_24_24_48_unsigned_F400_uid4'
+INFO: [VRFC 10-3107] analyzing entity 'IntAdder_33_f400_uid25'
+INFO: [VRFC 10-3107] analyzing entity 'FPMult_FP32'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/jiayx/unicore-author-gemm/unified/profiles/NVFP4/rtl/FPAdd_FP32.vhdl" into library work
+INFO: [VRFC 10-3107] analyzing entity 'RightShifter_24_by_max_26_F400_uid4'
+INFO: [VRFC 10-3107] analyzing entity 'IntAdder_27_f400_uid8'
+INFO: [VRFC 10-3107] analyzing entity 'LZCShifter_28_to_28_counting_32_F400_uid16'
+INFO: [VRFC 10-3107] analyzing entity 'IntAdder_34_f400_uid20'
+INFO: [VRFC 10-3107] analyzing entity 'FPAdd_FP32'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/jiayx/unicore-author-gemm/unified/profiles/NVFP4/rtl/InputIEEE_FP32.vhdl" into library work
+INFO: [VRFC 10-3107] analyzing entity 'InputIEEE_FP32'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/jiayx/unicore-author-gemm/unified/profiles/NVFP4/rtl/OutputIEEE_FP32.vhdl" into library work
+INFO: [VRFC 10-3107] analyzing entity 'OutputIEEE_FP32'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/jiayx/unicore-author-gemm/unified/profiles/NVFP4/rtl/FPMult_BF16Scale.vhdl" into library work
+INFO: [VRFC 10-3107] analyzing entity 'IntAdder_42_f400_uid15_ScaleBF16'
+INFO: [VRFC 10-3107] analyzing entity 'IntMultiplier_UsingDSP_24_24_48_unsigned_F400_uid4_ScaleBF16'
+INFO: [VRFC 10-3107] analyzing entity 'IntAdder_33_f400_uid25_ScaleBF16'
+INFO: [VRFC 10-3107] analyzing entity 'FPMult_FP32_ScaleBF16'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/jiayx/unicore-author-gemm/unified/profiles/NVFP4/rtl/InputIEEE_BF16_to_FP32.vhdl" into library work
+INFO: [VRFC 10-3107] analyzing entity 'InputIEEE_BF16_to_FP32'
+COMMAND xvlog --sv /home/jiayx/unicore-author-gemm/unified/profiles/NVFP4/rtl/UniCore_SA_GEMM_4b8b.v /home/jiayx/unicore-author-gemm/unified/profiles/NVFP4/rtl/UniCore_SA_GEMM_4b8b_bb.v /home/jiayx/unicore-author-gemm/unified/profiles/NVFP4/rtl/bf16_fpmult_to_fp32.sv /home/jiayx/unicore-author-gemm/unified/profiles/NVFP4/rtl/fp32_scale_mult.sv /home/jiayx/unicore-author-gemm/unified/profiles/NVFP4/rtl/fp32_add_pipe.sv /home/jiayx/unicore-author-gemm/unified/profiles/NVFP4/rtl/author_nvfp4.sv /home/jiayx/unicore-author-gemm/unified/rtl/UniCoreMatrix.sv /home/jiayx/unicore-author-gemm/unified/build/NVFP4/simulation/tb_unified.sv
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/jiayx/unicore-author-gemm/unified/profiles/NVFP4/rtl/UniCore_SA_GEMM_4b8b.v" into library work
+INFO: [VRFC 10-311] analyzing module UniCore_SA_GEMM_4b8b
+INFO: [VRFC 10-311] analyzing module UniCore_Group_4b8b
+INFO: [VRFC 10-311] analyzing module PreAdd_4b8b
+INFO: [VRFC 10-311] analyzing module CvtMultiFormatW_4b8b
+INFO: [VRFC 10-311] analyzing module CvtMultiFormatA_4b8b
+INFO: [VRFC 10-311] analyzing module UniCore_Tile_4b8b
+INFO: [VRFC 10-311] analyzing module DynFP3FP4toS1E3M2
+INFO: [VRFC 10-311] analyzing module E3M2B3toE4M3B7
+INFO: [VRFC 10-311] analyzing module E2M1B1toE3M1B3
+INFO: [VRFC 10-311] analyzing module ScalablePE_4b8b
+INFO: [VRFC 10-311] analyzing module Dual_Accumulator
+INFO: [VRFC 10-311] analyzing module ScalableFPMA_4b8b
+INFO: [VRFC 10-311] analyzing module Comp_M3_US
+INFO: [VRFC 10-311] analyzing module Comp_M3_DS
+INFO: [VRFC 10-311] analyzing module Comp_M2_US
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/jiayx/unicore-author-gemm/unified/profiles/NVFP4/rtl/UniCore_SA_GEMM_4b8b_bb.v" into library work
+INFO: [VRFC 10-311] analyzing module add_int_rca
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/jiayx/unicore-author-gemm/unified/profiles/NVFP4/rtl/bf16_fpmult_to_fp32.sv" into library work
+INFO: [VRFC 10-311] analyzing module bf16_fpmult_to_fp32
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/jiayx/unicore-author-gemm/unified/profiles/NVFP4/rtl/fp32_scale_mult.sv" into library work
+INFO: [VRFC 10-311] analyzing module fp32_scale_mult
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/jiayx/unicore-author-gemm/unified/profiles/NVFP4/rtl/fp32_add_pipe.sv" into library work
+INFO: [VRFC 10-311] analyzing module fp32_add_pipe
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/jiayx/unicore-author-gemm/unified/profiles/NVFP4/rtl/author_nvfp4.sv" into library work
+INFO: [VRFC 10-311] analyzing module AuthorNVFP4Matrix
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/jiayx/unicore-author-gemm/unified/rtl/UniCoreMatrix.sv" into library work
+INFO: [VRFC 10-311] analyzing module UniCoreMatrix
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/jiayx/unicore-author-gemm/unified/build/NVFP4/simulation/tb_unified.sv" into library work
+INFO: [VRFC 10-311] analyzing module tb_unified
+COMMAND xelab tb_unified -s unified_sim
+Vivado Simulator v2025.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: /opt/Xilinx/Downloads/2025.2/Vivado/bin/unwrapped/lnx64.o/xelab tb_unified -s unified_sim 
+Multi-threading is on. Using 126 slave threads.
+WARNING: [XSIM 43-3431] One or more environment variables have been detected which affect the operation of the C compiler. These are typically not set in standard installations and are not tested by AMD, however they may be appropriate for your system, so the flow will attempt to continue.  If errors occur, try running xelab with the "-mt off -v 1" switches to see more information from the C compiler. The following environment variables have been detected:
+    LIBRARY_PATH
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package std.standard
+Compiling package std.textio
+Compiling package ieee.std_logic_1164
+Compiling package ieee.std_logic_arith
+Compiling package ieee.std_logic_unsigned
+Compiling package ieee.numeric_std
+Compiling module work.E2M1B1toE3M1B3
+Compiling module work.E3M2B3toE4M3B7
+Compiling module work.CvtMultiFormatA_4b8b
+Compiling module work.DynFP3FP4toS1E3M2
+Compiling module work.CvtMultiFormatW_4b8b
+Compiling module work.add_int_rca(WIDTH=6)
+Compiling module work.PreAdd_4b8b
+Compiling module work.Comp_M3_DS
+Compiling module work.Comp_M3_US
+Compiling module work.Comp_M2_US
+Compiling module work.ScalableFPMA_4b8b
+Compiling module work.Dual_Accumulator
+Compiling module work.ScalablePE_4b8b
+Compiling module work.UniCore_Tile_4b8b
+Compiling module work.UniCore_Group_4b8b
+Compiling module work.UniCore_SA_GEMM_4b8b
+Compiling architecture arch of entity work.InputIEEE_FP32 [inputieee_fp32_default]
+Compiling architecture arch of entity work.IntAdder_42_f400_uid15 [intadder_42_f400_uid15_default]
+Compiling architecture arch of entity work.IntMultiplier_UsingDSP_24_24_48_unsigned_F400_uid4 [intmultiplier_usingdsp_24_24_48_...]
+Compiling architecture arch of entity work.IntAdder_33_f400_uid25 [intadder_33_f400_uid25_default]
+Compiling architecture arch of entity work.FPMult_FP32 [fpmult_fp32_default]
+Compiling architecture arch of entity work.OutputIEEE_FP32 [outputieee_fp32_default]
+Compiling module work.fp32_scale_mult
+Compiling architecture arch of entity work.InputIEEE_BF16_to_FP32 [inputieee_bf16_to_fp32_default]
+Compiling architecture arch of entity work.IntMultiplier_UsingDSP_24_24_48_unsigned_F400_uid4_ScaleBF16 [intmultiplier_usingdsp_24_24_48_...]
+Compiling architecture arch of entity work.IntAdder_33_f400_uid25_ScaleBF16 [intadder_33_f400_uid25_scalebf16...]
+Compiling architecture arch of entity work.FPMult_FP32_ScaleBF16 [fpmult_fp32_scalebf16_default]
+Compiling module work.bf16_fpmult_to_fp32
+Compiling architecture arch of entity work.RightShifter_24_by_max_26_F400_uid4 [rightshifter_24_by_max_26_f400_u...]
+Compiling architecture arch of entity work.IntAdder_27_f400_uid8 [intadder_27_f400_uid8_default]
+Compiling architecture arch of entity work.LZCShifter_28_to_28_counting_32_F400_uid16 [lzcshifter_28_to_28_counting_32_...]
+Compiling architecture arch of entity work.IntAdder_34_f400_uid20 [intadder_34_f400_uid20_default]
+Compiling architecture arch of entity work.FPAdd_FP32 [fpadd_fp32_default]
+Compiling module work.fp32_add_pipe
+Compiling module work.AuthorNVFP4Matrix_default
+Compiling module work.UniCoreMatrix(FORMAT=2)
+Compiling module work.tb_unified
+Built simulation snapshot unified_sim
+COMMAND xsim unified_sim -runall
+
+****** xsim v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Thu Nov 19 19:45:52 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/unified_sim/xsim_script.tcl
+# xsim {unified_sim} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+AUTHOR_NVFP4_STREAM checks=2048 errors=0
+$finish called at time : 943622 ps : File "/home/jiayx/unicore-author-gemm/unified/build/NVFP4/simulation/tb_unified.sv" Line 20
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:00:05 . Memory (MB): peak = 1728.867 ; gain = 0.000 ; free physical = 117470 ; free virtual = 294578
+exit
+INFO: xsimkernel Simulation Memory Usage: 538660 KB (Peak: 597160 KB), Simulation CPU Usage: 5970 ms
+INFO: [Common 17-206] Exiting xsim at Thu Nov 19 19:46:00 2026...

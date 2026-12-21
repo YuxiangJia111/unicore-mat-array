@@ -1,0 +1,93 @@
+COMMAND xvhdl /home/jiayx/unicore-author-gemm/unified/profiles/BF16/rtl/FPMult_FP32.vhdl /home/jiayx/unicore-author-gemm/unified/profiles/BF16/rtl/FPAdd_FP32.vhdl /home/jiayx/unicore-author-gemm/unified/profiles/BF16/rtl/InputIEEE_FP32.vhdl /home/jiayx/unicore-author-gemm/unified/profiles/BF16/rtl/OutputIEEE_FP32.vhdl /home/jiayx/unicore-author-gemm/unified/profiles/BF16/rtl/InputIEEE_BF16_to_FP32.vhdl
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/jiayx/unicore-author-gemm/unified/profiles/BF16/rtl/FPMult_FP32.vhdl" into library work
+INFO: [VRFC 10-3107] analyzing entity 'IntAdder_42_f400_uid15'
+INFO: [VRFC 10-3107] analyzing entity 'IntMultiplier_UsingDSP_24_24_48_unsigned_F400_uid4'
+INFO: [VRFC 10-3107] analyzing entity 'IntAdder_33_f400_uid25'
+INFO: [VRFC 10-3107] analyzing entity 'FPMult_FP32'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/jiayx/unicore-author-gemm/unified/profiles/BF16/rtl/FPAdd_FP32.vhdl" into library work
+INFO: [VRFC 10-3107] analyzing entity 'RightShifter_24_by_max_26_F400_uid4'
+INFO: [VRFC 10-3107] analyzing entity 'IntAdder_27_f400_uid8'
+INFO: [VRFC 10-3107] analyzing entity 'LZCShifter_28_to_28_counting_32_F400_uid16'
+INFO: [VRFC 10-3107] analyzing entity 'IntAdder_34_f400_uid20'
+INFO: [VRFC 10-3107] analyzing entity 'FPAdd_FP32'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/jiayx/unicore-author-gemm/unified/profiles/BF16/rtl/InputIEEE_FP32.vhdl" into library work
+INFO: [VRFC 10-3107] analyzing entity 'InputIEEE_FP32'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/jiayx/unicore-author-gemm/unified/profiles/BF16/rtl/OutputIEEE_FP32.vhdl" into library work
+INFO: [VRFC 10-3107] analyzing entity 'OutputIEEE_FP32'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/jiayx/unicore-author-gemm/unified/profiles/BF16/rtl/InputIEEE_BF16_to_FP32.vhdl" into library work
+INFO: [VRFC 10-3107] analyzing entity 'InputIEEE_BF16_to_FP32'
+COMMAND xvlog --sv /home/jiayx/unicore-author-gemm/unified/profiles/BF16/rtl/bf16_fpmult_to_fp32.sv /home/jiayx/unicore-author-gemm/unified/profiles/BF16/rtl/author_bf16.sv /home/jiayx/unicore-author-gemm/unified/rtl/UniCoreMatrix.sv /home/jiayx/unicore-author-gemm/unified/build/BF16/simulation/tb_unified.sv
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/jiayx/unicore-author-gemm/unified/profiles/BF16/rtl/bf16_fpmult_to_fp32.sv" into library work
+INFO: [VRFC 10-311] analyzing module bf16_fpmult_to_fp32
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/jiayx/unicore-author-gemm/unified/profiles/BF16/rtl/author_bf16.sv" into library work
+INFO: [VRFC 10-311] analyzing module fp32_add_pipe
+INFO: [VRFC 10-311] analyzing module AuthorBF16PE
+INFO: [VRFC 10-311] analyzing module AuthorBF16Tile
+INFO: [VRFC 10-311] analyzing module AuthorBF16Group
+INFO: [VRFC 10-311] analyzing module AuthorBF16GEMM
+INFO: [VRFC 10-311] analyzing module AuthorBF16Matrix
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/jiayx/unicore-author-gemm/unified/rtl/UniCoreMatrix.sv" into library work
+INFO: [VRFC 10-311] analyzing module UniCoreMatrix
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/jiayx/unicore-author-gemm/unified/build/BF16/simulation/tb_unified.sv" into library work
+INFO: [VRFC 10-311] analyzing module tb_unified
+COMMAND xelab tb_unified -s unified_sim
+Vivado Simulator v2025.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: /opt/Xilinx/Downloads/2025.2/Vivado/bin/unwrapped/lnx64.o/xelab tb_unified -s unified_sim 
+Multi-threading is on. Using 126 slave threads.
+WARNING: [XSIM 43-3431] One or more environment variables have been detected which affect the operation of the C compiler. These are typically not set in standard installations and are not tested by AMD, however they may be appropriate for your system, so the flow will attempt to continue.  If errors occur, try running xelab with the "-mt off -v 1" switches to see more information from the C compiler. The following environment variables have been detected:
+    LIBRARY_PATH
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package std.standard
+Compiling package std.textio
+Compiling package ieee.std_logic_1164
+Compiling package ieee.std_logic_arith
+Compiling package ieee.std_logic_unsigned
+Compiling package ieee.numeric_std
+Compiling architecture arch of entity work.InputIEEE_BF16_to_FP32 [inputieee_bf16_to_fp32_default]
+Compiling architecture arch of entity work.IntMultiplier_UsingDSP_24_24_48_unsigned_F400_uid4 [intmultiplier_usingdsp_24_24_48_...]
+Compiling architecture arch of entity work.IntAdder_33_f400_uid25 [intadder_33_f400_uid25_default]
+Compiling architecture arch of entity work.FPMult_FP32 [fpmult_fp32_default]
+Compiling architecture arch of entity work.OutputIEEE_FP32 [outputieee_fp32_default]
+Compiling module work.bf16_fpmult_to_fp32
+Compiling architecture arch of entity work.InputIEEE_FP32 [inputieee_fp32_default]
+Compiling architecture arch of entity work.RightShifter_24_by_max_26_F400_uid4 [rightshifter_24_by_max_26_f400_u...]
+Compiling architecture arch of entity work.IntAdder_27_f400_uid8 [intadder_27_f400_uid8_default]
+Compiling architecture arch of entity work.LZCShifter_28_to_28_counting_32_F400_uid16 [lzcshifter_28_to_28_counting_32_...]
+Compiling architecture arch of entity work.IntAdder_34_f400_uid20 [intadder_34_f400_uid20_default]
+Compiling architecture arch of entity work.FPAdd_FP32 [fpadd_fp32_default]
+Compiling module work.fp32_add_pipe
+Compiling module work.AuthorBF16PE
+Compiling module work.AuthorBF16Tile_default
+Compiling module work.AuthorBF16Group_default
+Compiling module work.AuthorBF16GEMM_default
+Compiling module work.AuthorBF16Matrix_default
+Compiling module work.UniCoreMatrix_default
+Compiling module work.tb_unified
+Built simulation snapshot unified_sim
+COMMAND xsim unified_sim -runall
+
+****** xsim v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Thu Nov 19 19:45:01 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/unified_sim/xsim_script.tcl
+# xsim {unified_sim} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+BF16_RANDOM_MATRIX checks=1024 errors=0
+$finish called at time : 1710442 ps : File "/home/jiayx/unicore-author-gemm/unified/build/BF16/simulation/tb_unified.sv" Line 27
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:00:12 . Memory (MB): peak = 1812.809 ; gain = 0.000 ; free physical = 117854 ; free virtual = 294980
+exit
+INFO: xsimkernel Simulation Memory Usage: 585232 KB (Peak: 644256 KB), Simulation CPU Usage: 12390 ms
+INFO: [Common 17-206] Exiting xsim at Thu Nov 19 19:45:15 2026...
