@@ -1,0 +1,79 @@
+--- a/hw/spinal/UniCore/ComposablePE/Scalable_4b8b/ScalablePE_4b8b.scala
++++ b/hw/spinal/UniCore/ComposablePE/Scalable_4b8b/ScalablePE_4b8b.scala
+@@ -88,8 +88,8 @@
+   val M_L_is_Zero = A_L_is_Zero | W_L_is_Zero
+   val M_R_is_Zero = A_R_is_Zero | W_R_is_Zero
+   // FP8
+-  val W_FP8_is_Zero = W_L_is_Zero & W_R_is_Zero
+-  val A_FP8_is_Zero = (io.T_7b_CIN_L(5 downto 0) === B"000011") & (io.T_7b_CIN_R(5 downto 0) === B"001000")
++  val W_FP8_is_Zero = ~io.W_6b_L(0) & (io.W_6b_R === B"000000")
++  val A_FP8_is_Zero = (io.T_7b_CIN_L(5 downto 0) === B"111111") & (io.T_7b_CIN_R(5 downto 0) === B"001000")
+   val M_A_is_Zero = W_FP8_is_Zero | A_FP8_is_Zero
+ 
+ 
+@@ -103,7 +103,7 @@
+   val M4_R = Mux(M_R_is_Zero, B"0000", M_S1E4M4_B3_HR_R(3 downto 0))
+   // E5M4
+   val E5 = M_S1E5M4_B7_HR(8 downto 4).asUInt
+-  val M4 = Mux(S_FPMA_UP.io.FP8_UnderFlow, B"0000", M_S1E5M4_B7_HR(3 downto 0))    // Masking FPMA underflow for FP8
++  val M4 = Mux(S_FPMA_UP.io.FP8_UnderFlow | M_A_is_Zero, B"0000", M_S1E5M4_B7_HR(3 downto 0))    // Masking FPMA underflow for FP8
+   // Hidden 1
+   val Hidden_1_4b_L = (~(M_L_is_Zero | M_L_is_Subnorm)) | SP_ShouldMod_L
+   val Hidden_1_4b_R = (~(M_R_is_Zero | M_R_is_Subnorm)) | SP_ShouldMod_R
+@@ -154,15 +154,15 @@
+ 
+   // * Accumulating
+   val Accu_Pair = new Dual_Accumulator(Width=AccuWidth)
+-  Accu_Pair.io.SMag_Sign_4b_L_in := Sign_M_4b_L
+-  Accu_Pair.io.SMag_Sign_4b_R_in := Sign_M_4b_R
+-  Accu_Pair.io.SMag_Sign_8b_in := Sign_M_8b
+-  Accu_Pair.io.SMag_Magn_L_in := Prod_L_Masked
+-  Accu_Pair.io.SMag_Magn_R_in := Prod_R_Masked
++  Accu_Pair.io.SMag_Sign_4b_L_in := RegNext(Sign_M_4b_L).init(False)
++  Accu_Pair.io.SMag_Sign_4b_R_in := RegNext(Sign_M_4b_R).init(False)
++  Accu_Pair.io.SMag_Sign_8b_in := RegNext(Sign_M_8b).init(False)
++  Accu_Pair.io.SMag_Magn_L_in := RegNext(Prod_L_Masked).init(0)
++  Accu_Pair.io.SMag_Magn_R_in := RegNext(Prod_R_Masked).init(0)
+ 
+-  Accu_Pair.io.SInt_L_in := io.PSumIn_L
+-  Accu_Pair.io.SInt_R_in := io.PSumIn_R
+-  Accu_Pair.io.PE_Mode := io.PE_Mode
++  Accu_Pair.io.SInt_L_in := RegNext(io.PSumIn_L).init(0)
++  Accu_Pair.io.SInt_R_in := RegNext(io.PSumIn_R).init(0)
++  Accu_Pair.io.PE_Mode := RegNext(io.PE_Mode).init(False)
+ 
+ 
+   // * Cascade Output
+@@ -170,8 +170,8 @@
+   io.T_7b_COUT_R := io.T_7b_CIN_R
+ 
+   // * Output
+-  io.PSumOut_L := Accu_Pair.io.SInt_L_out
+-  io.PSumOut_R := Accu_Pair.io.SInt_R_out
++  io.PSumOut_L := RegNext(Accu_Pair.io.SInt_L_out).init(S(0, AccuWidth bits))
++  io.PSumOut_R := RegNext(Accu_Pair.io.SInt_R_out).init(S(0, AccuWidth bits))
+ 
+ }
+ 
+--- a/hw/spinal/UniCore/Convert/CvtMultiFormatA_4b8b.scala
++++ b/hw/spinal/UniCore/Convert/CvtMultiFormatA_4b8b.scala
+@@ -44,7 +44,7 @@
+   val A_S1E3M1B3_R = A_FP4_Sign_R ## CvtE2M1toE3M1_R.io.E3M1_out ## B"0"
+   val A_FP6FP8_Sign = Mux(io.FP6FP8FmtSel, A_FP8_Sign, A_FP6_Sign)
+   val A_FP6FP8_E4M3 = Mux(io.FP6FP8FmtSel, A_FP8_E4M3, CvtE3M2toE4M3.io.E4M3_out)
+-  val A_12b = A_FP6FP8_Sign ## B"000" ## A_FP6FP8_E4M3(6 downto 5) ## B"0" ## A_FP6FP8_E4M3(4 downto 0)
++  val A_12b = A_FP6FP8_Sign ## B"0000" ## A_FP6FP8_E4M3
+ 
+   // * Final Output of Conversion
+   io.A_6b_L := Mux(io.PE_Mode, A_12b(11 downto 6), A_S1E3M1B3_L)
+--- a/hw/spinal/UniCore/Convert/CvtMultiFormatW_4b8b.scala
++++ b/hw/spinal/UniCore/Convert/CvtMultiFormatW_4b8b.scala
+@@ -47,7 +47,7 @@
+   // * Selecting output
+   val W_FP6FP8_Sign = Mux(io.FP6FP8FmtSel, W_FP8_Sign, W_FP6_Sign)
+   val W_FP6FP8_E4M3 = Mux(io.FP6FP8FmtSel, W_FP8_E4M3, CvtE3M2toE4M3.io.E4M3_out)
+-  val W_FP6FP8_12b = W_FP6FP8_Sign ## B"000" ## W_FP6FP8_E4M3(6 downto 5) ## B"0" ## W_FP6FP8_E4M3(4 downto 0)
++  val W_FP6FP8_12b = W_FP6FP8_Sign ## B"0000" ## W_FP6FP8_E4M3
+ 
+   // * Final Output of Conversion
+   io.W_6b_L := Mux(io.PE_Mode, W_FP6FP8_12b(11 downto 6), CvtDynFP3FP4_L.io.Unified_S1E3M2)

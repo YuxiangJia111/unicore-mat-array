@@ -1,0 +1,7 @@
+{
+  "repository": "https://github.com/CLab-HKUST-GZ/isca53-unicore",
+  "commit": "6d500c7c46ef60c22ff5e4cea7f78ce539479476",
+  "subdirectory": "Hardware/UniCore",
+  "generated_rtl_is_build_input": true,
+  "note": "Scala snapshot includes format/zero fixes and two-stage PE. Final generated Dual_Accumulator bodies are subsequently replaced with profile-specific DSP mappings; final profile RTL is authoritative. BF16 is an extension preserving array hierarchy and dataflow, not original FP16 arithmetic."
+}
