@@ -1,0 +1,7 @@
+/build/
+__pycache__/
+*.dcp
+*.jou
+*.lic
+.env
+frpc.toml
